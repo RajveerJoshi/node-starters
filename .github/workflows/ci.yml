@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        template: [ts-core, ts-modular, nestjs]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          cd node/${{ matrix.template }}
+          npm ci
+
+      - name: Lint
+        run: |
+          cd node/${{ matrix.template }}
+          npm run lint
+
+      - name: Test
+        run: |
+          cd node/${{ matrix.template }}
+          npm run test
+
+      - name: Build
+        run: |
+          cd node/${{ matrix.template }}
+          npm run build
+
+  test-microservices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Install dependencies
+        run: |
+          cd node/microservices
+          pnpm install
+
+      - name: Lint all services
+        run: |
+          cd node/microservices
+          pnpm lint
+
+      - name: Test all services
+        run: |
+          cd node/microservices
+          pnpm test
+
+      - name: Build all services
+        run: |
+          cd node/microservices
+          pnpm build

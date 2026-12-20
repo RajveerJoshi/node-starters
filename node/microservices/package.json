@@ -1,0 +1,15 @@
+{
+  "name": "microservices-starter",
+  "version": "1.0.0",
+  "description": "Microservices starter with API Gateway, Auth Service, and User Service",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter \"@microservices/shared\" build && pnpm --filter \"api-gateway\" dev & pnpm --filter \"auth-service\" dev & pnpm --filter \"user-service\" dev",
+    "build": "pnpm --filter \"@microservices/shared\" build && pnpm --filter \"api-gateway\" build && pnpm --filter \"auth-service\" build && pnpm --filter \"user-service\" build",
+    "test": "pnpm --filter \"@microservices/shared\" build && pnpm --filter \"api-gateway\" test && pnpm --filter \"auth-service\" test && pnpm --filter \"user-service\" test",
+    "lint": "pnpm --filter \"@microservices/shared\" lint && pnpm --filter \"api-gateway\" lint && pnpm --filter \"auth-service\" lint && pnpm --filter \"user-service\" lint"
+  },
+  "keywords": ["microservices", "express", "typescript"],
+  "author": "",
+  "license": "MIT"
+}
